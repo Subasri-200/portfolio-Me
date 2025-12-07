@@ -1,5 +1,6 @@
-import React from 'react'
+import React, { useState } from 'react'
 import styled from 'styled-components'
+import { motion } from 'framer-motion'
 
 const Document = styled.img`
     display: none;
@@ -33,10 +34,10 @@ max-width: 100%;
 text-overflow: ellipsis;
 `
 
-const Card = styled.div`
+const Card = styled(motion.div)`
     width: 650px;
     border-radius: 10px;
-    box-shadow: rgba(23, 92, 230, 0.15) 0px 4px 24px;
+    box-shadow: rgba(147, 51, 234, 0.15) 0px 4px 24px;
     padding: 12px 16px;
     justify-content: space-between;
     position: relative;
@@ -45,9 +46,11 @@ const Card = styled.div`
     flex-direction: column;
     gap: 12px;
     transition: all 0.3s ease-in-out;
+    border: 0.1px solid #9D00FF;
+    transform-style: preserve-3d;
+    
     &:hover{
-        box-shadow: 0px 0px 20px rgba(0,0,0,0.2);
-        transform: translateY(-5px);
+        box-shadow: 0px 0px 30px rgba(147, 51, 234, 0.4);
     }
     @media only screen and (max-width: 768px){
         padding: 10px;
@@ -62,9 +65,7 @@ const Card = styled.div`
     &:hover ${Span}{
         overflow: visible;
         -webkit-line-clamp: unset;
-
     }
-    border: 0.1px solid #854CE6;
 `
 
 const Top = styled.div`
@@ -73,7 +74,7 @@ const Top = styled.div`
     gap: 12px
 `
 
-const Image = styled.img`
+const Image = styled(motion.img)`
     height: 50px;
     background-color: #000;
     border-radius: 10px;
@@ -88,7 +89,6 @@ const Body = styled.div`
     display: flex;
     flex-direction: column; 
 `
-
 
 const Name = styled.div`
     font-size: 18px;
@@ -117,7 +117,7 @@ const Date = styled.div`
     }
 `
 
-const Grade = styled.div`
+const Grade = styled(motion.div)`
     font-size: 14px;
     font-weight: 500;
     color: ${({ theme }) => theme.text_secondary + 99};
@@ -126,20 +126,69 @@ const Grade = styled.div`
     }
 `
 
-
-
 const EducationCard = ({ education }) => {
+    const [rotateX, setRotateX] = useState(0);
+    const [rotateY, setRotateY] = useState(0);
+
+    const handleMouseMove = (e) => {
+        const card = e.currentTarget;
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        const rotateXValue = (y - centerY) / 15;
+        const rotateYValue = (centerX - x) / 15;
+
+        setRotateX(rotateXValue);
+        setRotateY(rotateYValue);
+    };
+
+    const handleMouseLeave = () => {
+        setRotateX(0);
+        setRotateY(0);
+    };
+
     return (
-        <Card>
+        <Card
+            onMouseMove={handleMouseMove}
+            onMouseLeave={handleMouseLeave}
+            animate={{
+                rotateX: rotateX,
+                rotateY: rotateY,
+            }}
+            transition={{ type: "spring", stiffness: 300, damping: 20 }}
+            initial={{ opacity: 0, x: -50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            whileHover={{
+                y: -8,
+                scale: 1.02,
+                transition: { duration: 0.3 }
+            }}
+        >
             <Top>
-                <Image src={education.img} />
+                <Image
+                    src={education.img}
+                    whileHover={{ rotate: 360 }}
+                    transition={{ duration: 0.6 }}
+                />
                 <Body>
                     <Name>{education.school}</Name>
                     <Degree>{education.degree}</Degree>
                     <Date>{education.date}</Date>
                 </Body>
             </Top>
-            <Grade><b>Grade: </b>{education.grade}</Grade>
+            <Grade
+                initial={{ opacity: 0, x: -20 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.2 }}
+                viewport={{ once: true }}
+            >
+                <b>Grade: </b>{education.grade}
+            </Grade>
             <Description>
                 <Span>{education.desc}</Span>
             </Description>

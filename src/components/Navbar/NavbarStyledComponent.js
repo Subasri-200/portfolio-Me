@@ -3,7 +3,7 @@ import styled from 'styled-components';
 import _default from '../../themes/default';
 
 export const Nav = styled.div`
-    background-color: ${({theme}) => theme.card_light};
+    background-color: ${({ theme }) => theme.card_light};
     height: 80px;
     display: flex;
     align-items: center;
@@ -16,6 +16,7 @@ export const Nav = styled.div`
         trastion: 0.8s all ease;
     }
 `;
+
 export const NavbarContainer = styled.div`
   display: flex;
   justify-content: space-between;
@@ -38,17 +39,29 @@ export const NavLogo = styled(LinkR)`
       padding: 0 0px;
   }
 `;
+
 export const Span = styled.div`
-    padding: 0 4px;
-    font-weight: bold;
+    padding: 10px 20px;
+    font-weight: 600;
     font-size: 18px;
+    background: linear-gradient(225deg, #9D00FF 0%, #5800a3 100%);
+    border-radius: 20px;
+    color: ${({ theme }) => theme.white};
+    transition: all 0.3s ease-in-out;
+    cursor: pointer;
+    
+    &:hover {
+        transform: scale(1.05);
+        box-shadow: 0 0 20px rgba(157, 0, 255, 0.5);
+    }
 `;
+
 export const NavItems = styled.ul`
     width: 100%;
     display: flex;
     align-items: center;
     justify-content:center;
-    gap: 32px;
+    gap: 16px;
     padding: 0 6px;
     list-style: none;
 
@@ -58,17 +71,23 @@ export const NavItems = styled.ul`
 `;
 
 export const NavLink = styled.a`
-    color: ${({ theme }) => theme.text_primary};
+    padding: 8px 16px;
     font-weight: 500;
     cursor: pointer;
-    transition: all 0.2s ease-in-out;
+    transition: all 0.3s ease-in-out;
     text-decoration: none;
+    border-radius: 20px;
+    background: linear-gradient(225deg, #9D00FF 0%, #5800a3 100%);
+    color: ${({ theme }) => theme.white};
+    font-size: 15px;
+    
     :hover {
-      color: ${({ theme }) => theme.primary};
+      transform: scale(1.05);
+      box-shadow: 0 0 15px rgba(157, 0, 255, 0.6);
     }
 
     &.active {
-      border-bottom: 2px solid ${({ theme }) => theme.primary};
+      box-shadow: 0 0 20px rgba(157, 0, 255, 0.8);
     }
 `;
 
@@ -133,7 +152,7 @@ export const MobileMenu = styled.div`
     right: 0;
     width: 100%;
     padding: 12px 40px 24px 40px;
-    background: ${({ theme }) => theme.card_light+99};
+    background: ${({ theme }) => theme.card_light + 99};
     transition: all 0.6s ease-in-out;
     transform: ${({ isOpen }) => (isOpen ? 'translateY(0)' : 'translateY(-100%)')};
     border-radius: 0 0 20px 20px;
@@ -190,7 +209,7 @@ export const MobileMenuButton = styled.a`
   }
 `;
 
-export  const MobileLink = styled.a`
+export const MobileLink = styled.a`
   color: ${({ theme }) => theme.text_primary};
   font-weight: 500;
   cursor: pointer;

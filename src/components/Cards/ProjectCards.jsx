@@ -1,6 +1,6 @@
-import React from 'react'
+import React, { useState } from 'react'
 import styled from 'styled-components'
-
+import { motion } from 'framer-motion'
 
 const Button = styled.button`
     display: none;
@@ -15,7 +15,8 @@ const Button = styled.button`
     cursor: pointer;
     transition: all 0.8s ease-in-out;
 `
-const Card = styled.div`
+
+const Card = styled(motion.div)`
     width: 330px;
     height: 490px;
     background-color: ${({ theme }) => theme.card};
@@ -28,9 +29,11 @@ const Card = styled.div`
     flex-direction: column;
     gap: 14px;
     transition: all 0.5s ease-in-out;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+    
     &:hover {
-        transform: translateY(-10px);
-        box-shadow: 0 0 50px 4px rgba(0,0,0,0.6);
+        box-shadow: 0 0 50px 4px rgba(147, 51, 234, 0.4);
         filter: brightness(1.1);
     }
     &:hover ${Button} {
@@ -44,6 +47,7 @@ const Image = styled.img`
     background-color: ${({ theme }) => theme.white};
     border-radius: 10px;
     box-shadow: 0 0 16px 2px rgba(0,0,0,0.3);
+    transition: transform 0.5s ease;
 `
 
 const Tags = styled.div`
@@ -55,7 +59,7 @@ const Tags = styled.div`
     margin-top: 4px;
 `
 
-const Tag = styled.span`
+const Tag = styled(motion.span)`
     font-size: 12px;
     font-weight: 400;
     color: ${({ theme }) => theme.primary};
@@ -71,6 +75,7 @@ const Details = styled.div`
     gap: 0px;
     padding: 0px 2px;
 `
+
 const Title = styled.div`
     font-size: 20px;
     font-weight: 600;
@@ -94,7 +99,6 @@ const Date = styled.div`
     }
 `
 
-
 const Description = styled.div`
     font-weight: 400;
     color: ${({ theme }) => theme.text_secondary + 99};
@@ -112,6 +116,7 @@ const Members = styled.div`
     align-items: center;
     padding-left: 10px;
 `
+
 const Avatar = styled.img`
     width: 38px;
     height: 38px;
@@ -122,13 +127,63 @@ const Avatar = styled.img`
     border: 3px solid ${({ theme }) => theme.card};
 `
 
-const ProjectCards = ({project,setOpenModal}) => {
+const ProjectCards = ({ project, setOpenModal }) => {
+    const [rotateX, setRotateX] = useState(0);
+    const [rotateY, setRotateY] = useState(0);
+
+    const handleMouseMove = (e) => {
+        const card = e.currentTarget;
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+
+        const centerX = rect.width / 2;
+        const centerY = rect.height / 2;
+
+        const rotateXValue = (y - centerY) / 10;
+        const rotateYValue = (centerX - x) / 10;
+
+        setRotateX(rotateXValue);
+        setRotateY(rotateYValue);
+    };
+
+    const handleMouseLeave = () => {
+        setRotateX(0);
+        setRotateY(0);
+    };
+
     return (
-        <Card onClick={() => setOpenModal({state: true, project: project})}>
-            <Image src={project.image}/>
+        <Card
+            onClick={() => setOpenModal({ state: true, project: project })}
+            onMouseMove={handleMouseMove}
+            onMouseLeave={handleMouseLeave}
+            animate={{
+                rotateX: rotateX,
+                rotateY: rotateY,
+            }}
+            transition={{ type: "spring", stiffness: 300, damping: 20 }}
+            whileHover={{
+                y: -10,
+                scale: 1.02,
+                transition: { duration: 0.3 }
+            }}
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+        >
+            <Image src={project.image} />
             <Tags>
                 {project.tags?.map((tag, index) => (
-                <Tag>{tag}</Tag>
+                    <Tag
+                        key={index}
+                        initial={{ opacity: 0, scale: 0 }}
+                        whileInView={{ opacity: 1, scale: 1 }}
+                        transition={{ delay: index * 0.1 }}
+                        viewport={{ once: true }}
+                        whileHover={{ scale: 1.1 }}
+                    >
+                        {tag}
+                    </Tag>
                 ))}
             </Tags>
             <Details>
@@ -137,11 +192,10 @@ const ProjectCards = ({project,setOpenModal}) => {
                 <Description>{project.description}</Description>
             </Details>
             <Members>
-                {project.member?.map((member) => (
-                    <Avatar src={member.img}/>
+                {project.member?.map((member, index) => (
+                    <Avatar key={index} src={member.img} />
                 ))}
             </Members>
-            {/* <Button>View Project</Button> */}
         </Card>
     )
 }
