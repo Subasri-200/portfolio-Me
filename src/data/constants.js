@@ -250,7 +250,7 @@ export const projects = [
     date: "2024",
     description:
       "A structured tool that helps monitor, organize, and evaluate personal or professional skills. This system supports goal-setting, continuous learning, and career development.",
-    image: "/skill_tracker.png",
+    image: `${process.env.PUBLIC_URL}/skill_tracker.png`,
     tags: ["React Js", "Node Js", "MongoDB", "Express Js", "Chart.js"],
     category: "web app",
     github: "https://github.com/Subasri-200",
@@ -262,7 +262,7 @@ export const projects = [
     date: "2024",
     description:
       "It provides localized recommendations for plantation crops, pest control, irrigation, and fertilizers tailored for Kerala farmers, offering real-time crop, soil, and weather guidance.",
-    image: "/farming_assistant.png",
+    image: `${process.env.PUBLIC_URL}/farming_assistant.png`,
     tags: ["React Native", "Python", "TensorFlow", "Firebase", "Machine Learning"],
     category: "mobile app",
     github: "https://github.com/Subasri-200",
@@ -274,7 +274,7 @@ export const projects = [
     date: "2024",
     description:
       "A collaborative task management app that help teams organize work, assign responsibilities, and track progress in real time it centralizes communication, deadlines and project updates for smoother teamwork",
-    image: "/task_management.png",
+    image: `${process.env.PUBLIC_URL}/task_management.png`,
     tags: ["React Js", "Node Js", "MongoDB", "Socket.io", "Express Js"],
     category: "web app",
     github: "https://github.com/Subasri-200",
